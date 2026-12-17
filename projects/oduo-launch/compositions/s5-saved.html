@@ -1,0 +1,30 @@
+<template id="s5-saved-template">
+  <div data-composition-id="s5-saved" data-width="1920" data-height="1080" data-duration="2.5">
+    <div class="sm-stage"><div class="sm-world" data-layout-allow-overflow></div></div>
+    <script>
+      (function () {
+        // Beat 5: the menu, still recording; Stop; the camera lands on the saved file's name.
+        const root = document.querySelector('[data-composition-id="s5-saved"]');
+        const S = StudioMotion, tl = gsap.timeline({ paused: true });
+        const world = root.querySelector('.sm-world');
+        const D = OduoDesktop(world, { menu: 'menu-rec-08', transcript: 'transcript-13', icon: 'icon-rec' });
+        gsap.set(D.menu, { height: 666 });
+        gsap.set(D.extraOn, { opacity: 1 });
+        S.cameraSet(world, { x: 1320, y: 360, scale: 1.6 });
+        ['09', '10'].forEach((n, i) => D.show(tl, 'menu', 'menu-rec-' + n, 0.3 + i * 0.5));
+
+        const cur = S.cursor(world, { size: 46 });
+        S.place(tl, cur, 0, [1460, 640]);
+        const stop = D.menuRect([58, 805, 1244, 108]);
+        S.click(tl, cur, 1.0, D.centre(stop), { move: 0.5 });
+        D.show(tl, 'menu', 'menu-saved', 1.05);
+        D.show(tl, 'icon', 'icon-idle', 1.05);
+        S.leave(tl, cur, 1.15, { y: 0, dur: 0.2 });
+        S.camera(tl, world, 1.2, { x: 1435, y: 505, scale: 2.2 }, { dur: 0.6 });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines['s5-saved'] = tl;
+      })();
+    </script>
+  </div>
+</template>

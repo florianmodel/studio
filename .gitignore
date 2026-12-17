@@ -1,0 +1,18 @@
+node_modules/
+**/swiftui/build/
+.DS_Store
+.hyperframes/
+**/.hyperframes/
+.studio-host.json
+
+# projects/ holds only the public examples. Everything else you make there stays local.
+projects/*
+!projects/browser-demo/
+!projects/tasks-launch/
+!projects/oduo-launch/
+
+# No videos in the repo: render them yourself (see README).
+*.mp4
+*.mov
+*.webm
+*.gif

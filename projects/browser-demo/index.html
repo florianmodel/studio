@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser demo</title>
+<link rel="stylesheet" href="../../kit/macos.css">
+<style>
+  #browser { left: 120px; top: 96px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="mac-wall"></div><div class="mac-grain"></div>
+  <div id="world"></div>
+</div>
+
+<script src="../../kit/studio.js"></script>
+<script>
+// Example: a real web page (web/shots, from kit/web-capture.mjs) in a mocked browser on the mocked desktop.
+const { prog, ease, set, path, frameAt, pad, img, mac } = Studio;
+const $ = (id) => document.getElementById(id);
+const SHOTS = 'web/shots';
+const MARKS = { input: [547, 211], add: [1115, 211] }; // web/shots/marks.json (px inside the page body)
+const TEXT_LEN = 21;
+
+$('world').innerHTML =
+  mac.browser({ id: 'browser', bodyId: 'page', url: 'tasks.example.com', title: 'Tasks', width: 1680, height: 840 }) +
+  mac.menuBar() + mac.cursor();
+
+const names = ['empty', ...Array.from({ length: TEXT_LEN }, (_, i) => `type-${pad(i + 1)}`), 'added'];
+const shots = names.map((n) => img($('page'), `${SHOTS}/${n}.png`));
+
+// timeline (seconds)
+const CLICK_INPUT = .75, TYPE_A = .95, TYPE_B = 2.9, CLICK_ADD = 3.55;
+const times = [0, ...Array.from({ length: TEXT_LEN }, (_, i) => TYPE_A + (TYPE_B - TYPE_A) * i / (TEXT_LEN - 1)), CLICK_ADD + .08];
+
+function renderAt(t) {
+  shots.forEach((im, i) => { im.style.opacity = i === frameAt(t, times) ? 1 : 0; });
+  const body = $('page').getBoundingClientRect();
+  const at = ([x, y]) => [body.left + x, body.top + y];
+  const [cx, cy] = path(t, [[0, 1500, 900], [.2, 1500, 900], [.7, ...at(MARKS.input)], [3.0, ...at(MARKS.input)],
+                            [3.5, ...at(MARKS.add)], [4.2, ...at(MARKS.add)], [4.8, 1300, 950]]);
+  const down = [CLICK_INPUT, CLICK_ADD].some((c) => t >= c && t < c + .1);
+  set($('cursor'), { x: cx - 3, y: cy - 3, s: down ? .9 : 1 });
+}
+
+window.teaser = { width: 1920, height: 1080, duration: 5, fps: 30, renderAt };
+renderAt(0);
+</script>
+</body>
+</html>

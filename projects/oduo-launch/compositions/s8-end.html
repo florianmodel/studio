@@ -1,0 +1,32 @@
+<template id="s8-end-template">
+  <div data-composition-id="s8-end" data-width="1920" data-height="1080" data-duration="3">
+    <div class="sm-stage s8-stage">
+      <img class="s8-icon" src="assets/oduo-icon-512.png" alt="" />
+      <h1 class="s8-mark">Oduo</h1>
+      <div class="sm-cta s8-cta">github.com/florianmodel/oduo</div>
+      <p class="s8-sub">Free and open source.</p>
+    </div>
+    <style>
+      [data-composition-id="s8-end"] .s8-icon { position: absolute; left: 840px; top: 170px; width: 240px; height: 240px; }
+      [data-composition-id="s8-end"] .s8-mark { position: absolute; left: 0; right: 0; top: 440px; text-align: center;
+        font: 700 150px/1 var(--font); letter-spacing: -0.045em; color: var(--ink); }
+      [data-composition-id="s8-end"] .s8-cta { position: absolute; left: 50%; top: 650px; transform: translateX(-50%); }
+      [data-composition-id="s8-end"] .s8-sub { position: absolute; left: 0; right: 0; top: 770px; text-align: center;
+        font: 500 34px/1 var(--font); color: #5f5f64; }
+    </style>
+    <script>
+      (function () {
+        // Beat 8: icon, wordmark, CTA, each settling in place.
+        const root = document.querySelector('[data-composition-id="s8-end"]');
+        const S = StudioMotion, tl = gsap.timeline({ paused: true });
+        // The icon settles in place: one spring, no travel (a flying logo has no cause on screen).
+        S.reveal(tl, root.querySelector('.s8-icon'), 0.05, { y: 0, scale: 0.9, dur: 0.5 });
+        S.reveal(tl, root.querySelector('.s8-mark'), 0.55, { y: 26 });
+        S.reveal(tl, root.querySelector('.s8-cta'), 0.75, { y: 16 });
+        S.reveal(tl, root.querySelector('.s8-sub'), 0.85, { y: 12 });
+        window.__timelines = window.__timelines || {};
+        window.__timelines['s8-end'] = tl;
+      })();
+    </script>
+  </div>
+</template>

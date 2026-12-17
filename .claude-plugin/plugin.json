@@ -1,0 +1,8 @@
+{
+  "name": "studio",
+  "description": "Launch videos from your product's real UI: capture a web or Mac app without screen recording, plan a short benefit-first story, and render it with HyperFrames in a locked, Apple-grade motion style.",
+  "version": "0.1.0",
+  "author": { "name": "Florian Model" },
+  "repository": "https://github.com/florianmodel/studio",
+  "license": "MIT"
+}

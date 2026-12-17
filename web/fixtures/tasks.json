@@ -1,0 +1,13 @@
+{
+  "id": "tasks",
+  "label": "Tasks (demo web app)",
+  "intake": {
+    "product": "Tasks: a to-do list for small teams that turns any line into a task with one keystroke.",
+    "benefits": ["Add a task in one keystroke", "Every detail one click away"],
+    "ui": "{origin}/fixture-sites/tasks/index.html (a static demo site served by the studio web app; viewport 880x460)",
+    "cta": "tasks.example.com",
+    "formats": ["16:9"],
+    "music": true,
+    "notes": "A demo product for testing the pipeline. Keep the film around 12 to 15 seconds."
+  }
+}

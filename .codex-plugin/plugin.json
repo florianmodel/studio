@@ -1,0 +1,24 @@
+{
+  "name": "studio",
+  "description": "Launch videos from your product's real UI: capture a web or Mac app without screen recording, plan a short benefit-first story, and render it with HyperFrames in a locked, Apple-grade motion style.",
+  "version": "0.1.0",
+  "author": { "name": "Florian Model" },
+  "repository": "https://github.com/florianmodel/studio",
+  "license": "MIT",
+  "keywords": ["video", "launch-video", "product-video", "hyperframes", "screenshots", "capture"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Studio",
+    "shortDescription": "Launch videos from your real product UI",
+    "longDescription": "Point Studio at a web app or Mac app. It captures the real UI in a clean, scripted session, proposes a 15–30 second benefit-first story for approval, builds it as a HyperFrames composition with morphs and camera moves, checks it, and renders MP4 in 16:9 and 9:16.",
+    "developerName": "Florian Model",
+    "category": "Creativity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Make a 20-second launch video for the app running on localhost:3000",
+      "Capture the onboarding flow of my web app as clean shots",
+      "Re-cut this video so it passes the 3-second test"
+    ],
+    "brandColor": "#0a0a0a"
+  }
+}

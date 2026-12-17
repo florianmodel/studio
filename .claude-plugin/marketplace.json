@@ -1,0 +1,11 @@
+{
+  "name": "studio",
+  "owner": { "name": "Florian Model" },
+  "plugins": [
+    {
+      "name": "studio",
+      "source": "./",
+      "description": "Launch videos from your product's real UI, rendered with HyperFrames. Needs the hyperframes plugin for the render contract."
+    }
+  ]
+}

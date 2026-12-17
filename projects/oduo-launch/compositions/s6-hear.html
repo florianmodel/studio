@@ -1,0 +1,14 @@
+<template id="s6-hear-template">
+  <div data-composition-id="s6-hear" data-width="1920" data-height="1080" data-duration="1.5">
+    <div class="sm-cuts s6-cuts"></div>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="s6-hear"]');
+        const tl = gsap.timeline({ paused: true });
+        StudioMotion.cut(tl, root.querySelector('.s6-cuts'), [{ at: 0, text: 'Hear it back.', size: 190, until: 1.5 }]);
+        window.__timelines = window.__timelines || {};
+        window.__timelines['s6-hear'] = tl;
+      })();
+    </script>
+  </div>
+</template>

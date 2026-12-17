@@ -1,0 +1,13 @@
+{
+  "id": "oduo",
+  "label": "Oduo (Mac app, supplied renders)",
+  "intake": {
+    "product": "Oduo: a Mac menu-bar app that transcribes meetings on your Mac and reads any text aloud.",
+    "benefits": ["Every meeting written down", "Nothing leaves your Mac", "Any text read aloud"],
+    "ui": "Supplied 4x SwiftUI renders in {repo}/projects/oduo-launch/assets/ui (copy them; do not re-render). Brand #007AFF, ink #1d1d1f, ground #f2f2f4.",
+    "cta": "github.com/florianmodel/oduo",
+    "formats": ["16:9"],
+    "music": true,
+    "notes": "This product already has a finished film in projects/oduo-launch. Do not copy its beat sheet; plan afresh so the two can be compared."
+  }
+}

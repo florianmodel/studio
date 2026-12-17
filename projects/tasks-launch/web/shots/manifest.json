@@ -1,0 +1,90 @@
+{
+  "scale": 3,
+  "stageScale": 3,
+  "viewport": {
+    "width": 880,
+    "height": 460
+  },
+  "colorScheme": "light",
+  "shots": {
+    "list": {
+      "file": "list.png",
+      "width": 2640,
+      "height": 1380,
+      "scale": 3
+    },
+    "typed": {
+      "file": "typed.png",
+      "width": 2640,
+      "height": 1380,
+      "scale": 3
+    },
+    "added": {
+      "file": "added.png",
+      "width": 2640,
+      "height": 1380,
+      "scale": 3
+    },
+    "detail": {
+      "file": "detail.png",
+      "width": 2640,
+      "height": 1380,
+      "scale": 3
+    }
+  },
+  "clips": {},
+  "marks": {
+    "input": {
+      "x": 690,
+      "y": 230,
+      "w": 1640,
+      "h": 131,
+      "cx": 1510,
+      "cy": 296,
+      "center": [
+        1510,
+        296
+      ],
+      "scale": 3
+    },
+    "add": {
+      "x": 2354,
+      "y": 230,
+      "w": 196,
+      "h": 131,
+      "cx": 2452,
+      "cy": 296,
+      "center": [
+        2452,
+        296
+      ],
+      "scale": 3
+    },
+    "row": {
+      "x": 690,
+      "y": 744,
+      "w": 1860,
+      "h": 143,
+      "cx": 1620,
+      "cy": 816,
+      "center": [
+        1620,
+        816
+      ],
+      "scale": 3
+    },
+    "detail": {
+      "x": 690,
+      "y": 78,
+      "w": 1860,
+      "h": 1224,
+      "cx": 1620,
+      "cy": 690,
+      "center": [
+        1620,
+        690
+      ],
+      "scale": 3
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tasks</title>
+<style>
+  :root { --brand: #0a6cff; --ink: #16171a; --mute: #75767c; --line: #ececef; --ground: #f6f6f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 Inter, -apple-system, sans-serif; color: var(--ink); background: var(--ground); }
+  .app { display: grid; grid-template-columns: 200px 1fr; height: 100vh; }
+  aside { background: #fff; border-right: 1px solid var(--line); padding: 22px 14px; }
+  aside b { display: block; font-size: 17px; padding: 0 10px 16px; }
+  aside a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--mute); text-decoration: none; }
+  aside a.on { background: color-mix(in srgb, var(--brand) 10%, #fff); color: var(--brand); font-weight: 600; }
+  main { padding: 26px 30px; position: relative; }
+  h1 { margin: 0 0 16px; font-size: 24px; letter-spacing: -0.02em; }
+  form { display: flex; gap: 8px; margin-bottom: 16px; }
+  input { flex: 1; font: inherit; padding: 10px 13px; border: 1px solid #dcdce1; border-radius: 9px; background: #fff; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--brand); color: #fff; }
+  ul { padding: 0; margin: 0; }
+  li { list-style: none; display: flex; align-items: center; gap: 11px; padding: 12px 14px; background: #fff;
+       border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+  li i { width: 17px; height: 17px; border-radius: 50%; border: 1.6px solid #c7c7cd; flex: none; }
+  li span { flex: 1; } li small { color: var(--mute); }
+  .detail { position: absolute; left: 30px; right: 30px; top: 26px; bottom: 26px; background: #fff; border: 1px solid var(--line);
+            border-radius: 14px; padding: 26px 28px; display: none; box-shadow: 0 10px 40px rgba(0,0,0,.06); }
+  .detail.open { display: block; }
+  .detail h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  .meta { display: flex; gap: 8px; margin-bottom: 20px; }
+  .meta span { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--ground); color: var(--mute); }
+  .meta span.due { background: color-mix(in srgb, var(--brand) 12%, #fff); color: var(--brand); font-weight: 600; }
+  .detail p { color: var(--mute); margin: 0 0 18px; }
+  .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .check i { width: 16px; height: 16px; border-radius: 5px; border: 1.6px solid #c7c7cd; }
+  .check.done i { background: var(--brand); border-color: var(--brand); } .check.done span { color: var(--mute); text-decoration: line-through; }
+</style></head>
+<body><div class="app">
+  <aside><b>Tasks</b><a class="on">Today</a><a>Upcoming</a><a>Projects</a><a>Done</a></aside>
+  <main>
+    <h1>Today</h1>
+    <form id="f"><input id="task" placeholder="Add a task" autocomplete="off"><button>Add</button></form>
+    <ul id="list">
+      <li><i></i><span>Write the release notes</span><small>10:00</small></li>
+      <li><i></i><span>Review onboarding copy</span><small>13:30</small></li>
+    </ul>
+    <section class="detail" id="detail">
+      <h2 id="d-title"></h2>
+      <div class="meta"><span class="due">Today · 16:00</span><span>Launch</span><span>High</span></div>
+      <p>Thirty seconds, real UI, one benefit per beat.</p>
+      <div class="check done"><i></i><span>Capture the flows</span></div>
+      <div class="check done"><i></i><span>Approve the beat sheet</span></div>
+      <div class="check"><i></i><span>Render 16:9 and 9:16</span></div>
+    </section>
+  </main>
+</div>
+<script>
+  const list = document.getElementById('list');
+  document.getElementById('f').onsubmit = (e) => {
+    e.preventDefault();
+    const li = document.createElement('li'); li.id = 'new';
+    li.innerHTML = '<i></i><span></span><small>16:00</small>';
+    li.querySelector('span').textContent = document.getElementById('task').value;
+    list.append(li); document.getElementById('task').value = '';
+    li.onclick = () => { document.getElementById('d-title').textContent = li.querySelector('span').textContent;
+      document.getElementById('detail').classList.add('open'); };
+  };
+</script></body></html>

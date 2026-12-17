@@ -1,0 +1,197 @@
+{
+  "scale": 3,
+  "stageScale": 2,
+  "viewport": {
+    "width": 840,
+    "height": 420
+  },
+  "colorScheme": "light",
+  "shots": {
+    "empty": {
+      "file": "empty.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "form": {
+      "file": "form.png",
+      "width": 1776,
+      "height": 219,
+      "scale": 3,
+      "element": true
+    },
+    "type-01": {
+      "file": "type-01.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-02": {
+      "file": "type-02.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-03": {
+      "file": "type-03.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-04": {
+      "file": "type-04.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-05": {
+      "file": "type-05.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-06": {
+      "file": "type-06.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-07": {
+      "file": "type-07.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-08": {
+      "file": "type-08.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-09": {
+      "file": "type-09.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-10": {
+      "file": "type-10.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-11": {
+      "file": "type-11.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-12": {
+      "file": "type-12.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-13": {
+      "file": "type-13.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-14": {
+      "file": "type-14.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-15": {
+      "file": "type-15.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-16": {
+      "file": "type-16.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-17": {
+      "file": "type-17.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-18": {
+      "file": "type-18.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-19": {
+      "file": "type-19.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-20": {
+      "file": "type-20.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "type-21": {
+      "file": "type-21.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    },
+    "added": {
+      "file": "added.png",
+      "width": 2520,
+      "height": 1260,
+      "scale": 3
+    }
+  },
+  "clips": {
+    "typing": {
+      "dir": "typing/",
+      "pattern": "typing/%04d.png",
+      "meta": "typing.json",
+      "fps": 30,
+      "frames": 15,
+      "width": 1776,
+      "height": 219,
+      "scale": 3,
+      "durationMs": 466.667
+    }
+  },
+  "marks": {
+    "input": {
+      "x": 56,
+      "y": 170,
+      "w": 983,
+      "h": 82,
+      "cx": 547,
+      "cy": 211,
+      "center": [
+        547,
+        211
+      ],
+      "scale": 2
+    },
+    "add": {
+      "x": 1055,
+      "y": 170,
+      "w": 121,
+      "h": 82,
+      "cx": 1115,
+      "cy": 211,
+      "center": [
+        1115,
+        211
+      ],
+      "scale": 2
+    }
+  }
+}

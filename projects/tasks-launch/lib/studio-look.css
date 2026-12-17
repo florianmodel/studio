@@ -1,0 +1,61 @@
+/* studio-look: tokens and base styles for skills/studio-look/RULES.md.
+ * Set the four product tokens on :root (read them from the product, never invent):
+ *   --brand  the product's accent        --ink     text colour
+ *   --ground the product's background    --font    the product's typeface (else Inter)
+ * Everything else derives from them. */
+:root {
+  --brand: #0a84ff;
+  --ink: #f5f5f7;
+  --ground: #0b0b0d;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mute: color-mix(in srgb, var(--ink) 55%, var(--ground));
+  --title: 120px;   /* rule 10: titles ≥ 80 px at 1080p */
+  --track: -0.035em;
+}
+
+/* Raycast-style stage: the product's ground with one soft light, no blobs (rules 9, 11). */
+.sm-stage {
+  position: absolute; inset: 0; overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 30% 0%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 60%),
+    radial-gradient(80% 70% at 100% 100%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
+    var(--ground);
+  font-family: var(--font); color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.sm-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* Real UI floats on the stage: hairline edge, deep soft shadow, rounded like the OS. */
+.sm-ui {
+  position: absolute; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent),
+              0 40px 120px rgba(0, 0, 0, .45);
+}
+.sm-ui > img { display: block; width: 100%; }
+.sm-page { border-radius: 22px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 40px 120px rgba(0,0,0,.45); }
+.sm-page img { width: 100%; }
+
+/* Titles: one line, ≤ 6 words, bold, tight (rule 10). */
+.sm-title {
+  position: absolute; left: 0; right: 0; text-align: center;
+  font-size: var(--title); font-weight: 700; letter-spacing: var(--track); line-height: 1.02;
+  white-space: nowrap;
+}
+.sm-title em, .sm-accent { font-style: normal; color: var(--brand); }
+
+/* Hard word cuts (rule 13): centred, full frame, optional inverted frame. */
+.sm-cuts { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.sm-cut {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font); font-weight: 700; letter-spacing: var(--track); line-height: 1;
+  color: var(--ink); background: var(--ground); white-space: nowrap;
+}
+.sm-cut.sm-invert { color: var(--ground); background: var(--ink); }
+.sm-cut.sm-accent { color: var(--brand); }
+
+/* End card: one CTA (rule 7). */
+.sm-cta {
+  display: inline-block; padding: 22px 44px; border-radius: 999px;
+  background: var(--brand); color: var(--ground);
+  font: 600 44px/1 var(--font); letter-spacing: -0.01em;
+}

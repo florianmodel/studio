@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tasks</title>
+<style>
+  body { margin: 0; font: 15px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color: #1d1d1f; background: #fafafa; }
+  header { padding: 18px 28px; border-bottom: 1px solid #eee; background: #fff; font-weight: 600; font-size: 17px; }
+  main { padding: 24px 28px; max-width: 560px; }
+  form { display: flex; gap: 8px; margin-bottom: 18px; }
+  input { flex: 1; font: inherit; padding: 9px 12px; border: 1px solid #d2d2d7; border-radius: 8px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border: 0; border-radius: 8px; background: #0071e3; color: #fff; }
+  li { list-style: none; padding: 11px 14px; background: #fff; border: 1px solid #eee; border-radius: 8px; margin-bottom: 8px; }
+  ul { padding: 0; margin: 0; } small { color: #6e6e73; }
+</style></head>
+<body>
+<header>Tasks <small id="date"></small></header>
+<main>
+  <form id="f"><input id="task" placeholder="Add a task"><button>Add</button></form>
+  <ul id="list"><li>Write the release notes</li></ul>
+</main>
+<script>
+  document.getElementById('date').textContent = '· ' + new Date().toDateString();
+  document.getElementById('f').onsubmit = (e) => {
+    e.preventDefault();
+    const li = document.createElement('li'); li.textContent = document.getElementById('task').value;
+    document.getElementById('list').append(li); document.getElementById('task').value = '';
+  };
+</script>
+</body></html>

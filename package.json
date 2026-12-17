@@ -1,0 +1,20 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:florianmodel/studio",
+  "description": "Launch videos from your product's real UI: capture a web or Mac app without screen recording and render it with HyperFrames.",
+  "scripts": {
+    "render": "node kit/render.mjs",
+    "preview": "node kit/preview.mjs",
+    "web": "node web/server.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@hyperframes/player": "0.10.18",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.18",
+    "playwright": "1.65.1"
+  }
+}

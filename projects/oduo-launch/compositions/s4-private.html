@@ -1,0 +1,17 @@
+<template id="s4-private-template">
+  <div data-composition-id="s4-private" data-width="1920" data-height="1080" data-duration="3">
+    <div class="sm-cuts s4-cuts"></div>
+    <script>
+      (function () {
+        const root = document.querySelector('[data-composition-id="s4-private"]');
+        const tl = gsap.timeline({ paused: true });
+        StudioMotion.cut(tl, root.querySelector('.s4-cuts'), [
+          { at: 0, text: 'Nothing leaves', size: 170 },
+          { at: 1.5, text: 'your Mac.', size: 200, accent: true, until: 3 },
+        ]);
+        window.__timelines = window.__timelines || {};
+        window.__timelines['s4-private'] = tl;
+      })();
+    </script>
+  </div>
+</template>

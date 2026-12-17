@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="lib/studio-look.css" />
+    <script src="lib/studio-motion.js"></script>
+    <script src="lib/oduo-desktop.js"></script>
+    <style>
+      /* Oduo launch film. Beat sheet: beats.md (approved 2026-12-07). Rules: skills/studio-look/RULES.md. */
+      :root { --brand: #007aff; --ink: #1d1d1f; --ground: #f2f2f4; --font: "Inter", "Helvetica Neue", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; font-family: var(--font); }
+
+      /* desktop (lib/oduo-desktop.js) */
+      .od-bar { position: absolute; left: 0; top: 0; width: 1920px; height: 48px; background: rgba(255,255,255,.66);
+        box-shadow: 0 1px 0 rgba(0,0,0,.06); font: 500 23px/1 var(--font); color: var(--ink); }
+      .od-clock { position: absolute; left: 1722px; top: 13px; white-space: nowrap; }
+      .od-extra { position: absolute; left: 1652px; top: 5px; width: 52px; height: 38px; border-radius: 7px; }
+      .od-extra-on { position: absolute; inset: 0; border-radius: 7px; background: rgba(0,0,0,.1); opacity: 0; }
+      .od-icon { position: absolute; left: 50%; top: 50%; height: 30px; width: auto; transform: translate(-50%, -50%); }
+      .od-win { position: absolute; border-radius: 20px; overflow: hidden; background: #fff;
+        box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 80px rgba(30,30,40,.18), 0 4px 14px rgba(30,30,40,.06); }
+      .od-titlebar { height: 56px; background: #f6f6f7; border-bottom: 1px solid #e5e5e8; display: flex; align-items: center;
+        justify-content: center; position: relative; font: 600 22px/1 var(--font); color: #3a3a3c; }
+      .od-lights { position: absolute; left: 22px; top: 19px; display: flex; gap: 13px; }
+      .od-lights i { width: 18px; height: 18px; border-radius: 50%; display: block; background: #ff5f57; }
+      .od-lights i:nth-child(2) { background: #febc2e; } .od-lights i:nth-child(3) { background: #28c840; }
+      .od-winbody { position: relative; width: 920px; height: 500px; }
+      .od-menu { position: absolute; border-radius: 20px; overflow: hidden; background: #fff;
+        box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 22px 60px rgba(30,30,40,.2); transform-origin: 70% 0; }
+      .od-menu .od-frame { width: 680px; } .od-winbody .od-frame { width: 920px; }
+      .od-frame { position: absolute; left: 0; top: 0; display: block; }
+      .od-menu { height: 616px; }
+
+      /* titles */
+      .od-title { position: absolute; left: 0; right: 0; text-align: center; font: 700 92px/1.05 var(--font);
+        letter-spacing: -0.04em; color: var(--ink); white-space: nowrap; z-index: 30; }
+      .od-title em { font-style: normal; color: var(--brand); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.9" data-width="1920" data-height="1080">
+      <div id="s1" class="clip" data-composition-id="s1-start" data-composition-src="compositions/s1-start.html"
+           data-start="0" data-duration="7.4" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="s4" class="clip" data-composition-id="s4-private" data-composition-src="compositions/s4-private.html"
+           data-start="7.4" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="s5" class="clip" data-composition-id="s5-saved" data-composition-src="compositions/s5-saved.html"
+           data-start="10.4" data-duration="2.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="s6" class="clip" data-composition-id="s6-hear" data-composition-src="compositions/s6-hear.html"
+           data-start="12.9" data-duration="1.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="s7" class="clip" data-composition-id="s7-read" data-composition-src="compositions/s7-read.html"
+           data-start="14.4" data-duration="3.5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="s8" class="clip" data-composition-id="s8-end" data-composition-src="compositions/s8-end.html"
+           data-start="17.9" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <!-- Music bed ("Inspired", Kevin MacLeod, CC BY 4.0; see credits.md). 120 BPM from 16.625 s, so beats fall on
+           x.4 / x.9 s and its B section starts on the first word cut (7.4 s). Ducked under Oduo's voice.
+           Off with: node kit/hf/render.mjs projects/oduo-launch --no-music -->
+      <audio id="music" data-role="music" class="clip" src="assets/music/inspired.mp3" data-start="0" data-duration="20.9" data-media-start="16.625" data-volume="0.75" data-fade-in="0.3" data-fade-out="2.2" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:15.2,&quot;v&quot;:1},{&quot;t&quot;:15.45,&quot;v&quot;:0.35},{&quot;t&quot;:18.35,&quot;v&quot;:0.35},{&quot;t&quot;:18.7,&quot;v&quot;:0.8}]}]}" data-track-index="1"></audio>
+      <!-- UI sounds (kit/sound/sfx.mjs, synthesised, license-free); one bus so the level is set once -->
+      <hf-audio-group id="sfx" data-volume="1.4"></hf-audio-group>
+      <audio id="sfx-1" class="clip" src="assets/sfx/click.wav" data-start="0.4" data-duration="0.04" data-volume="0.5" data-audio-group="sfx" data-track-index="3"></audio><!-- icon click -->
+      <audio id="sfx-2" class="clip" src="assets/sfx/tick.wav" data-start="0.46" data-duration="0.06" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio><!-- menu opens -->
+      <audio id="sfx-3" class="clip" src="assets/sfx/click.wav" data-start="1.4" data-duration="0.04" data-volume="0.5" data-audio-group="sfx" data-track-index="5"></audio><!-- Start -->
+      <audio id="sfx-4" class="clip" src="assets/sfx/whoosh.wav" data-start="1.37" data-duration="0.5" data-volume="1.0" data-audio-group="sfx" data-track-index="3"></audio><!-- button becomes the window -->
+      <audio id="sfx-5" class="clip" src="assets/sfx/thump.wav" data-start="7.4" data-duration="0.18" data-volume="0.6" data-audio-group="sfx" data-track-index="4"></audio><!-- cut: Nothing leaves -->
+      <audio id="sfx-6" class="clip" src="assets/sfx/thump.wav" data-start="8.9" data-duration="0.18" data-volume="0.6" data-audio-group="sfx" data-track-index="5"></audio><!-- cut: your Mac. -->
+      <audio id="sfx-7" class="clip" src="assets/sfx/click.wav" data-start="11.4" data-duration="0.04" data-volume="0.5" data-audio-group="sfx" data-track-index="3"></audio><!-- Stop -->
+      <audio id="sfx-8" class="clip" src="assets/sfx/thump.wav" data-start="12.9" data-duration="0.18" data-volume="0.6" data-audio-group="sfx" data-track-index="4"></audio><!-- cut: Hear it back. -->
+      <audio id="sfx-9" class="clip" src="assets/sfx/whoosh.wav" data-start="14.48" data-duration="0.5" data-volume="1.0" data-audio-group="sfx" data-track-index="5"></audio><!-- sentence flies to the player -->
+      <audio id="sfx-10" class="clip" src="assets/sfx/settle.wav" data-start="17.95" data-duration="0.7" data-volume="0.35" data-audio-group="sfx" data-track-index="3"></audio><!-- end card -->
+      <audio id="voice" class="clip" src="assets/voice-line.wav" data-start="15.4" data-duration="2.95" data-volume="2.3" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

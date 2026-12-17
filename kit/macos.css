@@ -1,0 +1,78 @@
+/* studio kit: a light macOS desktop, mocked in HTML/CSS. Sizes are for a 1920×1080 stage
+   showing @2x UI at 1:1 (a 340 pt menu = 680 px). System fonts load from the Mac rendering the video. */
+@font-face { font-family: "NY"; src: url("file:///System/Library/Fonts/NewYork.ttf"); }
+:root {
+  --mac-ink: #1d1d1f; --mac-muted: #6e6e73; --mac-sel: #b3d7ff;
+  --mac-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --mac-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --mac-serif: "NY", "New York", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; background: #e9e6e1; }
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--mac-ui); color: var(--mac-ink); }
+.abs { position: absolute; will-change: transform, opacity; }
+
+/* Desktop: soft daylight wallpaper, fine grain */
+.mac-wall { position: absolute; inset: 0;
+  background:
+    radial-gradient(1200px 700px at 78% 18%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    radial-gradient(900px 600px at 12% 92%, #e8d3bd 0%, rgba(232,211,189,0) 70%),
+    linear-gradient(165deg, #cfdbe6 0%, #dfe3e4 45%, #eadfd2 100%); }
+.mac-grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* Menu bar */
+.mac-bar { left: 0; top: 0; width: 1920px; height: 48px; background: rgba(250,250,252,.62);
+  backdrop-filter: blur(24px) saturate(1.4); display: flex; align-items: center; justify-content: flex-end;
+  gap: 30px; padding: 0 36px; font: 500 23px/1 var(--mac-ui); color: var(--mac-ink); }
+.mac-bar .item { display: flex; align-items: center; height: 38px; }
+.mac-bar .extra { position: relative; width: 52px; justify-content: center; border-radius: 7px; }
+.mac-bar .extra.on { background: rgba(0,0,0,.1); }
+.mac-bar .extra img { position: absolute; height: 30px; width: auto; opacity: 0; }
+.mac-bar svg { display: block; }
+
+/* Windows */
+.mac-win { border-radius: 22px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 22px 60px rgba(30,30,40,.22), 0 4px 14px rgba(30,30,40,.08); }
+.mac-titlebar { height: 56px; background: #f4f4f5; border-bottom: 1px solid #e3e3e6; display: flex; align-items: center;
+  justify-content: center; position: relative; font: 600 23px/1 var(--mac-ui); color: #3a3a3c; }
+.mac-lights { position: absolute; left: 22px; top: 19px; display: flex; gap: 14px; }
+.mac-lights i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.mac-lights i:nth-child(1) { background: #ff5f57; } .mac-lights i:nth-child(2) { background: #febc2e; } .mac-lights i:nth-child(3) { background: #28c840; }
+/* Menu bar extra window (MenuBarExtra .window style) */
+.mac-menu { width: 680px; border-radius: 22px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 18px 50px rgba(30,30,40,.22); transform-origin: 60% 0; }
+.mac-menu img { position: absolute; left: 0; top: 0; width: 680px; opacity: 0; }
+
+/* Text editor body (plain text) */
+.mac-editor { padding: 34px 40px; font: 27px/1.6 var(--mac-mono); color: var(--mac-ink); white-space: pre-wrap; }
+
+/* Cursor, keycaps */
+.mac-cursor { left: 0; top: 0; width: 36px; height: 53px; transform-origin: 3px 3px; }
+.mac-keys { display: flex; gap: 10px; align-items: center; }
+.mac-key { min-width: 76px; height: 72px; padding: 0 20px; border-radius: 14px; background: #fff; display: flex; align-items: center;
+  justify-content: center; font: 500 31px/1 var(--mac-ui); color: #3a3a3c;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 3px 0 rgba(0,0,0,.12), 0 8px 20px rgba(30,30,40,.12); }
+
+/* Browser window (Studio.mac.browser) around shots from kit/web-capture.mjs */
+.mac-browser .mac-lights { position: static; flex: none; }
+.mac-toolbar { display: flex; align-items: center; gap: 28px; padding: 0 26px; background: #f4f4f5; border-bottom: 1px solid #e3e3e6; }
+.mac-toolbar.safari { height: 92px; }
+.mac-toolbar.tabs { height: 76px; background: #fff; }
+.mac-nav { display: flex; gap: 22px; align-items: center; flex: none; }
+.mac-nav svg, .mac-tools svg, .mac-url svg { display: block; flex: none; }
+.mac-url { flex: 1; height: 56px; border-radius: 14px; background: #e6e6e9; display: flex; align-items: center;
+  justify-content: center; gap: 12px; padding: 0 24px; font: 400 25px/1 var(--mac-ui); color: var(--mac-ink); min-width: 0; }
+.mac-browser.safari .mac-url { max-width: 820px; margin: 0 auto; }
+.mac-browser.tabs .mac-url { justify-content: flex-start; border-radius: 28px; background: #f0f0f2; }
+.mac-url-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mac-tools { display: flex; gap: 30px; align-items: center; flex: none; }
+.mac-newtab { font: 300 40px/1 var(--mac-ui); color: #3a3a3c; }
+.mac-tabstrip { height: 76px; display: flex; align-items: flex-end; gap: 18px; padding: 0 22px; background: #e8e8eb; }
+.mac-tabstrip .mac-lights { align-self: center; margin-right: 18px; }
+.mac-tab { width: 460px; height: 60px; border-radius: 16px 16px 0 0; background: #fff; display: flex; align-items: center;
+  justify-content: space-between; gap: 14px; padding: 0 22px; font: 400 23px/1 var(--mac-ui); color: var(--mac-ink); }
+.mac-tab-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mac-tabstrip .mac-newtab { align-self: center; }
+.mac-page { position: relative; overflow: hidden; background: #fff; }
+.mac-page img { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; }
