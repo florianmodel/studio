@@ -46,8 +46,10 @@ What studio adds:
 3. **Capture skill** (done): `skills/app-capture`; web capture at 3× with element shots, full-page shots,
    deterministic clips, mark rects and a manifest; SwiftUI at `STUDIO_SCALE` (default 3).
 4. **Launch-video skill** (in use): intake, three hooks, beat sheet for approval, build in scene files,
-   `check` and contact-sheet review, render. Open: 9:16 and 1:1 output, thumbnail and GIF.
-5. **Sound** (partly done): music bed on a beat grid and synthesised UI sounds. Open: optional TTS voiceover.
+   `check` and contact-sheet review, render, poster frame. The skill describes 9:16 and 1:1 formats and an
+   optional GIF, but `kit/hf/render.mjs` and the web app render 16:9 only, and no example film has a second format yet.
+5. **Sound** (in use): music bed on a beat grid, ducked under a product voice, and synthesised UI sounds.
+   Films have no voiceover by default (rule 6), so TTS voiceover is not planned beyond what HyperFrames offers.
 6. **Web app** (done, see `web/README.md`).
 7. **Later**: Windows desktop block, phone frames, a VM path for flows across several apps.
 

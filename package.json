@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "engines": { "node": ">=22.19.0" },
   "repository": "github:florianmodel/studio",
   "description": "Launch videos from your product's real UI: capture a web or Mac app without screen recording and render it with HyperFrames.",
   "scripts": {

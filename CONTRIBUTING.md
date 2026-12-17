@@ -9,7 +9,7 @@ npm install
 npx playwright install chromium
 ```
 
-You need macOS, Node.js 20 or later and FFmpeg. See the README for the rest.
+You need macOS, Node.js 22.19 or later and FFmpeg. See the README for the rest.
 
 ## Before you open a pull request
 

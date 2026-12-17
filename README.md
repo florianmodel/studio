@@ -18,13 +18,13 @@ studio is three things in one repo:
 
 The repo holds no videos. Render the example yourself with the command under [Use the tools by hand](#use-the-tools-by-hand).
 
-> **Status:** early (0.1.0). It works on the author's Mac and is not yet tested elsewhere. Expect rough edges.
+> **Status:** early (0.1.x). It works on the author's Mac and is not yet tested elsewhere. Expect rough edges.
 
 ## Requirements
 
 - **macOS.** The Mac capture path and the desktop mock use system tools and fonts. Web capture and HyperFrames
   rendering may work on other systems but are untested.
-- Node.js 20 or later.
+- Node.js 22.19 or later (HyperFrames requires it).
 - FFmpeg with libx264 and AAC.
 - Xcode command-line tools, only for capturing SwiftUI apps.
 - Claude Code or Codex, to use the skills.
